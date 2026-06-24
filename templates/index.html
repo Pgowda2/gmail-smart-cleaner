@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gmail Smart Cleaner — AI-powered inbox management that auto-deletes old emails, saves important ones to Calendar & Tasks." />
+    <title>Gmail Smart Cleaner</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- ── Top Bar ──────────────────────────────────────────────── -->
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">✉️</span>
+            <h1>Gmail Smart Cleaner</h1>
+        </div>
+        <div class="topbar__status" id="authBadge">
+            <span class="dot dot--checking"></span>
+            <span id="authText">Checking…</span>
+        </div>
+    </header>
+
+    <!-- ── Main Container ───────────────────────────────────────── -->
+    <main class="container">
+
+        <!-- ── Control Bar ──────────────────────────────────────── -->
+        <section class="control-bar glass">
+            <div class="control-bar__left">
+                <label for="daysInput">Delete emails older than</label>
+                <div class="input-group">
+                    <input type="number" id="daysInput" value="15" min="1" max="365" />
+                    <span class="input-suffix">days</span>
+                </div>
+            </div>
+            <button class="btn btn--primary" id="runBtn" onclick="runCleaner()">
+                <span class="btn__icon">▶</span>
+                Run Now
+            </button>
+        </section>
+
+        <!-- ── Progress Overlay ─────────────────────────────────── -->
+        <div class="progress-overlay" id="progressOverlay">
+            <div class="progress-card glass">
+                <div class="spinner"></div>
+                <p class="progress-text">Scanning & cleaning your inbox…</p>
+                <p class="progress-sub">This may take a minute.</p>
+            </div>
+        </div>
+
+        <!-- ── Stat Cards ───────────────────────────────────────── -->
+        <section class="stats-grid" id="statsGrid">
+            <div class="stat-card glass" data-stat="scanned">
+                <div class="stat-card__icon">📨</div>
+                <div class="stat-card__value" id="statScanned">—</div>
+                <div class="stat-card__label">Emails Scanned</div>
+            </div>
+            <div class="stat-card glass" data-stat="deleted">
+                <div class="stat-card__icon">🗑️</div>
+                <div class="stat-card__value" id="statDeleted">—</div>
+                <div class="stat-card__label">Moved to Trash</div>
+            </div>
+            <div class="stat-card glass" data-stat="spam">
+                <div class="stat-card__icon">🚫</div>
+                <div class="stat-card__value" id="statSpam">—</div>
+                <div class="stat-card__label">Spam Deleted</div>
+            </div>
+            <div class="stat-card glass" data-stat="events">
+                <div class="stat-card__icon">📅</div>
+                <div class="stat-card__value" id="statEvents">—</div>
+                <div class="stat-card__label">Events Added</div>
+            </div>
+            <div class="stat-card glass" data-stat="tasks">
+                <div class="stat-card__icon">✅</div>
+                <div class="stat-card__value" id="statTasks">—</div>
+                <div class="stat-card__label">Tasks Added</div>
+            </div>
+        </section>
+
+        <!-- ── Timestamp ─────────────────────────────────────────── -->
+        <p class="timestamp" id="timestamp"></p>
+
+        <!-- ── Two-Column Panels ────────────────────────────────── -->
+        <section class="panels">
+
+            <!-- Saved Emails Panel -->
+            <div class="panel glass" id="savedPanel">
+                <div class="panel__header">
+                    <h2>🛡️ Saved This Run</h2>
+                    <span class="badge" id="savedCount">0</span>
+                </div>
+                <div class="panel__body" id="savedList">
+                    <p class="empty-state">Run the cleaner to see saved emails.</p>
+                </div>
+            </div>
+
+            <!-- Google Tasks Panel -->
+            <div class="panel glass" id="tasksPanel">
+                <div class="panel__header">
+                    <h2>📋 Google Tasks</h2>
+                    <button class="btn btn--ghost" onclick="loadTasks()">Refresh</button>
+                </div>
+                <div class="panel__body" id="tasksList">
+                    <p class="empty-state">Loading tasks…</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ── Errors ────────────────────────────────────────────── -->
+        <section class="errors glass" id="errorsSection" style="display:none">
+            <h2>⚠️ Errors</h2>
+            <ul id="errorsList"></ul>
+        </section>
+
+    </main>
+
+    <!-- ── Footer ───────────────────────────────────────────────── -->
+    <footer class="footer">
+        Built by <a href="https://github.com/Pgowda2" target="_blank" rel="noopener">Pavan Gowda B S</a>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
